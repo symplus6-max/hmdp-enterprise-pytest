@@ -1,0 +1,37 @@
+shop_detail_cases:
+  - case_name: "正常查询存在的 1 号商铺"
+    shop_id: 1
+    expected_success: true
+    expected_error_msg: null
+
+  - case_name: "查询不存在的商铺应返回业务失败（缓存穿透边界）"
+    shop_id: 999999999
+    expected_success: false
+    expected_error_msg: "店铺不存在！"
+
+  - case_name: "查询 ID 为 0 的边界值商铺应返回业务失败"
+    shop_id: 0
+    expected_success: false
+    expected_error_msg: "店铺不存在！"
+
+nearby_shop_cases:
+  - case_name: "按分类分页查询商铺（不带经纬度）"
+    type_id: 1
+    current: 1
+    x: null
+    y: null
+
+  - case_name: "按分类 + 经纬度查询附近商铺（Redis GEO 排序）"
+    type_id: 1
+    current: 1
+    x: 120.149993
+    y: 30.334229
+
+search_name_cases:
+  - case_name: "模糊搜索带首尾空格应正常清洗并召回（trim 回归）"
+    keyword: " 茶 "
+    check_trim_consistent: true
+
+  - case_name: "模糊搜索特殊字符不应导致接口报错"
+    keyword: "%_#"
+    check_trim_consistent: false

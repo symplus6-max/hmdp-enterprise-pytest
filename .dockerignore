@@ -1,0 +1,8 @@
+__pycache__/
+.pytest_cache/
+.venv/
+venv/
+out/
+*.pyc
+.git/
+学习指南_企业级Pytest实战手册.md
